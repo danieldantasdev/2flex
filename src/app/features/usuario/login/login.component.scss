@@ -1,0 +1,30 @@
+#l-section,
+#l-form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+#l-section {
+  min-height: 100vh;
+}
+
+.example-card {
+  max-width: 400px;
+}
+
+// .example-form {
+//   min-width: 150px;
+//   max-width: 500px;
+//   width: 100%;
+// }
+
+button {
+  margin: 1rem;
+}
+
+mat-form-field {
+  width: 100%;
+  margin-top: 1rem;
+}
