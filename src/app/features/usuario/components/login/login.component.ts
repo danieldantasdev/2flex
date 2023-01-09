@@ -1,9 +1,9 @@
-import { DialogService } from './../../../../shared/dialog/dialog.service';
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 
 import { Login } from '../../interface/Login';
+import { SnackbarService } from './../../../../shared/material-angular/snackbar/snackbar.service';
 
 @Component({
   selector: 'app-login',
@@ -14,7 +14,10 @@ export class LoginComponent implements OnInit {
   formGroup!: FormGroup<Login>;
   isSubmitted: boolean = false;
 
-  constructor(private _router: Router, private dialogService: DialogService) {}
+  constructor(
+    private _router: Router,
+    private _snackBarService: SnackbarService
+  ) {}
 
   ngOnInit(): void {
     this.setForm();
@@ -60,6 +63,11 @@ export class LoginComponent implements OnInit {
         this.isSubmitted = false;
         if (this.formGroup.value.cpf === '18205700702') {
           this._router.navigate(['/usuario/register']);
+        } else {
+          this._snackBarService.openSnackBar(
+            'Usuário não encontrado',
+            'Fechar'
+          );
         }
         clearInterval(i);
       } else {

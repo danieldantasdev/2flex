@@ -7,6 +7,7 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 
 @NgModule({
   declarations: [],
@@ -19,6 +20,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
     MatCardModule,
     MatDividerModule,
     MatProgressBarModule,
+    MatSnackBarModule,
   ],
   exports: [
     MatButtonModule,
@@ -28,6 +30,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
     MatCardModule,
     MatDividerModule,
     MatProgressBarModule,
+    MatSnackBarModule,
   ],
   providers: [
     { provide: MAT_DIALOG_DATA, useValue: {} },
