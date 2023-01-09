@@ -1,8 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { MaterialAngularModule } from 'src/app/shared/module/material-angular/material-angular.module';
-import { PrimeNgModule } from 'src/app/shared/module/prime-ng/prime-ng.module';
+import { MaterialAngularModule } from 'src/app/shared/material-angular/module/material-angular/material-angular.module';
+import { PrimeNgModule } from 'src/app/shared/prime-ng/module/prime-ng/prime-ng.module';
 import { CpfPipe } from 'src/app/shared/pipes/cpf.pipe';
 
 import { SnackbarService } from './../../shared/material-angular/snackbar/snackbar.service';
