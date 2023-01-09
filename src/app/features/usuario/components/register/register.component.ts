@@ -1,27 +1,22 @@
-import { Component, OnInit } from '@angular/core';
-import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  Validators,
-} from '@angular/forms';
+import { Component, Input, OnInit } from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 
-import { Login, Login2 } from '../interface/login';
+import { Login } from '../../interface/Login';
 
 @Component({
-  selector: 'app-login',
-  templateUrl: './login.component.html',
-  styleUrls: ['./login.component.scss'],
+  selector: 'app-register',
+  templateUrl: './register.component.html',
+  styleUrls: ['./register.component.scss'],
 })
-export class LoginComponent implements OnInit {
+export class RegisterComponent implements OnInit {
+  @Input() name: boolean = false;
+  // mostrarMenuEmitter = new EventEmitter<boolean>(false);
+
   formGroup!: FormGroup<Login>;
   isSubmitted: boolean = false;
-  login: Login2 = {
-    email: '',
-    cpf: '',
-    name: '',
-  };
-  constructor() {}
+
+  constructor(private _router: Router) {}
   ngOnInit(): void {
     this.setForm();
   }
@@ -51,8 +46,8 @@ export class LoginComponent implements OnInit {
       .split('-')
       .join('');
 
-      this.formGroup.value.cpf = CPFVALUE;
-      this.isLoading();
+    this.formGroup.value.cpf = CPFVALUE;
+    this.isLoading();
 
     console.log(this.formGroup.value);
   };
@@ -63,6 +58,7 @@ export class LoginComponent implements OnInit {
     const i = setInterval((e) => {
       if (j === 400) {
         this.isSubmitted = false;
+        this._router.navigate(['/usuario/login']);
         clearInterval(i);
       } else {
         j++;

@@ -1,0 +1,14 @@
+{
+  "targets": {
+    "flex-6523xz": {
+      "hosting": {
+        "2flex": [
+          "flex-6523xz"
+        ]
+      }
+    }
+  },
+  "projects": {
+    "default": "flex-6523xz"
+  }
+}

@@ -8,9 +8,3 @@ export interface Login {
   cpf: FormControl<string | null>;
   email: FormControl<string | null>;
 }
-
-export interface Login2{
-  name: string;
-  cpf: string;
-  email: string;
-}
