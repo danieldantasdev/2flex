@@ -49,6 +49,25 @@ A aplicação abre em `http://localhost:4200/` e recarrega sozinha a cada altera
 
 Os formulários validam os campos antes do envio: nome obrigatório, e-mail em formato válido e CPF obrigatório com 14 caracteres (já formatado, como `000.000.000-00`). Os erros aparecem abaixo de cada campo, e os avisos gerais aparecem em um `snackbar`.
 
+## Fluxo de login e cadastro
+
+Os dois formulários usam os mesmos campos (nome, e-mail e CPF) e a mesma validação. O que muda é o que acontece depois do envio.
+
+**Login** (`components/login`):
+
+1. O botão de envio só age quando o formulário é válido.
+2. O CPF é limpo: pontos e traço saem, e ficam só os 11 dígitos.
+3. A tela mostra o indicador de carregamento por um instante, simulando uma consulta.
+4. O CPF é comparado com um valor fixo no código, provisório até haver um servidor de autenticação. Se for o esperado, a aplicação vai para `/usuario/register`. Se não for, o `snackbar` mostra "Usuário não encontrado".
+
+**Cadastro** (`components/register`):
+
+1. O CPF é limpo da mesma forma.
+2. Os dados são escritos no console do navegador, pois ainda não são enviados a nenhum servidor.
+3. Depois do indicador de carregamento, a aplicação volta para `/usuario/login`.
+
+O comportamento do login é provisório. Quando houver um servidor de autenticação, a comparação com o valor fixo sai e entra a chamada ao serviço.
+
 ## Estrutura do projeto
 
 ```text
