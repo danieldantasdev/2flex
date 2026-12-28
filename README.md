@@ -68,6 +68,19 @@ Os dois formulários usam os mesmos campos (nome, e-mail e CPF) e a mesma valida
 
 O comportamento do login é provisório. Quando houver um servidor de autenticação, a comparação com o valor fixo sai e entra a chamada ao serviço.
 
+## Formatação do CPF
+
+O `pipe` `cpf` (`shared/pipes/cpf.pipe.ts`) formata o valor mostrado no campo de CPF das duas telas. Ele descarta tudo o que não é dígito e aplica a máscara conforme a quantidade de dígitos:
+
+| Dígitos | Resultado |
+| --- | --- |
+| 0 ou 1 | texto vazio |
+| 2 ou 3 | `00`, `000` |
+| 4 a 6 | `000.0` até `000.000` |
+| 7 a 9 | `000.000.0` até `000.000.000` |
+| 10 ou 11 | `000.000.000-0` e `000.000.000-00` |
+| mais de 11 | formato de CNPJ, como `00.000.000/0000-00` |
+
 ## Estrutura do projeto
 
 ```text
